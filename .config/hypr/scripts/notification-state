@@ -1,0 +1,31 @@
+#!/bin/sh
+# waybar custom/notification state script
+# Outputs JSON for the notification icon module
+
+dnd=$(makoctl mode 2>/dev/null | head -1)
+count=$(makoctl list -j 2>/dev/null | grep '"id"' | wc -l)
+
+if [ "$dnd" = "dnd" ]; then
+    if [ "$count" -gt 0 ]; then
+        alt="dnd-notification"
+        text=" $count"
+    else
+        alt="dnd-none"
+        text=" "
+    fi
+else
+    if [ "$count" -gt 0 ]; then
+        alt="notification"
+        text=" $count"
+        tooltip=$(makoctl list 2>/dev/null | grep -m5 'summary' | sed 's/.*summary //' | tr '\n' ' | ')
+        [ -n "$tooltip" ] && tooltip="Notifications: $tooltip" || tooltip=""
+    else
+        alt="none"
+        text=" "
+        tooltip="No notifications"
+    fi
+fi
+
+cat <<EOF
+{"text":"$text","alt":"$alt","tooltip":"${tooltip:-}"}
+EOF

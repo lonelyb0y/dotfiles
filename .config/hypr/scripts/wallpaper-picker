@@ -1,0 +1,5 @@
+#!/bin/bash
+# Wallpaper picker — fuzzel select + instant apply
+WALL_DIR=~/Pictures/walls
+SELECTED=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.gif' -o -iname '*.bmp' \) 2>/dev/null | sort | fuzzel -d -p "Wallpaper: ")
+[ -n "$SELECTED" ] && ~/.config/hypr/scripts/theme-switch "$SELECTED"

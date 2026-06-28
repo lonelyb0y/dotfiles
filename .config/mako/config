@@ -1,0 +1,41 @@
+# pywal16-generated mako config
+# Edit the template at ~/.config/wal/templates/mako-config instead
+
+font=Noto Sans 12
+background-color=#1b2125
+text-color=#c6c7c8
+width=400
+height=200
+outer-margin=15
+margin=10
+padding=12
+border-size=2
+border-color=#B0AA9B
+border-radius=0
+icons=1
+max-icon-size=32
+markup=1
+actions=1
+default-timeout=5000
+max-visible=8
+group-by=app-name
+sort=-time
+max-history=20
+
+[urgency=low]
+background-color=#1b2125
+text-color=#c6c7c8
+border-color=#626f78
+default-timeout=3000
+
+[urgency=normal]
+background-color=#1b2125
+text-color=#c6c7c8
+border-color=#B0AA9B
+default-timeout=5000
+
+[urgency=critical]
+background-color=#88857B
+text-color=#c6c7c8
+border-color=#88857B
+default-timeout=0

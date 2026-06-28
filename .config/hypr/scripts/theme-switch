@@ -1,0 +1,16 @@
+#!/bin/bash
+# Theme switcher — set wallpaper, extract colors, apply system-wide
+
+WALL="$1"
+[ -z "$WALL" ] && echo "Usage: $0 <wallpaper-path>" && exit 1
+[ ! -f "$WALL" ] && echo "File not found: $WALL" && exit 1
+
+# Set wallpaper
+awww img "$WALL"
+
+# Extract colors and render all templates
+wal -i "$WALL" --backend modern-colorthief -n
+
+# Systemd path unit handles rmpc, Ly (and future targets)
+# GTK needs explicit SASS build
+~/.config/hypr/scripts/generate-colloid-theme

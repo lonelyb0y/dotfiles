@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Set /etc/ly/config.ini to static B&W (no pywal colors)."""
+import re
+from pathlib import Path
+
+ly_conf = Path("/etc/ly/config.ini")
+if not ly_conf.exists():
+    raise SystemExit(0)
+
+content = ly_conf.read_text()
+
+# Static B&W — never override with pywal colors
+replacements = {
+    "bg":        "0x00000000",
+    "fg":        "0x00FFFFFF",
+    "border_fg": "0x00FFFFFF",
+    "error_bg":  "0x00000000",
+    "error_fg":  "0x00FF5555",
+}
+
+for key, val in replacements.items():
+    content = re.sub(rf"^{key}\s*=.*", f"{key} = {val}", content, flags=re.MULTILINE)
+
+ly_conf.write_text(content)

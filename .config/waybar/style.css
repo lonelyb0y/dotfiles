@@ -1,0 +1,141 @@
+@import url("/home/s1mpll3/.cache/wal/colors-waybar.css");
+
+/* ===== Base styling ===== */
+.module,
+.module button,
+.module label {
+    color: @foreground;
+    font-family: 'DejaVuSansM Nerd Font', monospace;
+    font-size: 14px;
+    border: @background;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* ===== Waybar background ===== */
+window#waybar {
+    background: @background;
+    color: @foreground;
+    min-height: 30px;
+}
+
+/* ===== Tooltips ===== */
+tooltip {
+    background: @background;
+    border: 1px solid @color8;
+    border-radius: 0;
+    padding: 4px 6px;
+}
+
+tooltip label {
+    color: @foreground;
+}
+
+#workspaces button {
+    background: @background;
+    color: @color8;
+    padding: 0 6px;
+    border-radius: 0;
+    margin: 0 1px;
+    border-bottom: 3px solid transparent;
+}
+
+#workspaces button.active {
+    background: transparent;
+    color: @foreground;
+    border-bottom: 3px solid @color4;
+}
+
+#workspaces button.visible {
+    color: @color4;
+}
+
+/* ===== Mode ===== */
+#mode {
+    background: @background;
+    color: @foreground;
+}
+
+/* ===== Clock ===== */
+.module#clock {
+    color: @foreground;
+}
+
+/* ===== Battery ===== */
+.module#battery {
+    color: @foreground;
+}
+
+.module#battery.charging {
+    color: @color2; /* green */
+}
+
+.module#battery.warning:not(.charging) {
+    color: @color3; /* orange */
+}
+
+.module#battery.critical:not(.charging) {
+    color: @color1; /* red */
+}
+
+/* ===== Pulseaudio ===== */
+.module#pulseaudio {
+    color: @foreground;
+}
+
+.module#pulseaudio.muted {
+    color: @color1;
+}
+
+/* ===== Backlight ===== */
+.module#backlight {
+    color: @foreground;
+}
+
+/* ===== CPU / Memory ===== */
+.module#cpu,
+.module#memory {
+    color: @foreground;
+}
+
+/* ===== Keyboard layout ===== */
+.module#custom-keyboard-layout {
+    color: @foreground;
+}
+
+/* ===== Bluetooth ===== */
+.module#bluetooth {
+    color: @color4;
+}
+
+.module#bluetooth.connected {
+    color: @color2; /* green when connected */
+}
+
+.module#bluetooth.disabled {
+    color: @color8; /* dark gray when off */
+}
+
+/* ===== Tray ===== */
+.module#tray {
+    background: transparent;
+}
+
+/* ===== Custom power button ===== */
+.module#custom-power { 
+    color: @foreground;
+    font-size: 16px;
+}
+
+/* ===== Notification ===== */
+.module#custom-notification {
+    color: @foreground;
+}
+
+.module#custom-notification.dnd-none {
+    color: @color8;
+}
+
+.module#custom-notification.notification {
+    color: @foreground;
+}

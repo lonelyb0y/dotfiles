@@ -1,0 +1,3 @@
+/* pywal: override selected_bg so focused entries/selection match Colloid accent */
+@define-color theme_selected_bg_color #B0AA9B;
+@define-color theme_selected_fg_color #c6c7c8;

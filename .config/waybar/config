@@ -1,0 +1,165 @@
+ {
+    "layer": "top",
+    "position": "top",
+    "spacing": 16,
+
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "tray",
+        "custom/notification",
+        "custom/keyboard-layout",
+        "backlight",
+        "pulseaudio",
+        "battery",
+        "cpu",
+        "memory",
+        "custom/power"
+    ],
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs-to-monitor": true,
+        "format": "{name}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10"
+        }
+    },
+
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 120
+    },
+
+    "clock": {
+        "format": "󰅐 {:%OI:%M %p}",
+        "tooltip-format": " {:%A %m/%d}\n\n<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "on-scroll": 1,
+            "format": {
+                "months":     "<span color='#ffead3'><b>{}</b></span>",
+                "days":       "<span color='#ecc6d9'><b>{}</b></span>",
+                "weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
+                "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+                "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    "tray": {
+        "icon-size": 18,
+        "spacing":10
+    },
+
+    "custom/power": {
+        "format":"  ",
+        "on-click": "exec ~/.config/hypr/scripts/power_menu.sh",
+        "tooltip": false
+    },
+
+    "custom/keyboard-layout": {
+        "exec": "hyprctl devices -j | jq -r '[.keyboards[] | select(.main == true).active_keymap][0] | if test(\"Arabic\") then \"AR\" else \"EN\" end'",
+        "format": " {}",
+        "interval": 1,
+        "signal": 1
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": "{usage:>3}%",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        },
+        "on-click": "alacritty -T waybar_btop -e btop"
+    },
+    
+    "memory": {
+        "interval": 5,
+        "format": "{:>3}%",
+        "on-click": "alacritty -T waybar_btop -e btop", 
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
+    },
+
+    "backlight": {
+        "format": " {icon} {percent}%",
+        "format-icons": ["󰄰", "󰪞", "󰪟", "󰪠", "󰪡", "󰪢", "󰪣", "󰪤", "󰪥"],
+        "tooltip-format": "Backlight (Scroll): {percent:}%",
+        "on-scroll-down": "brightnessctl -c backlight set 5%-",
+        "on-scroll-up": "brightnessctl -c backlight set +5%"
+    },
+
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "{icon} {volume}%",
+        "format-muted":"󰝟 muted",
+        "max-volume": 150,
+        "format-icons": {
+            "headphones": "",
+            "handsfree": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    "bluetooth": {
+        "format": "{icon}",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "format-no-controller": "",
+        "tooltip-format": "Connected devices: {num_connections}",
+        "on-click": "blueman-manager"
+    },
+    
+    "custom/notification": {
+        "tooltip": true,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": " ",
+            "none": " ",
+            "dnd-notification": " ",
+            "dnd-none": " "
+        },
+        "return-type": "json",
+        "exec-if": "which makoctl",
+        "exec": "~/.config/hypr/scripts/notification-state",
+        "on-click": "makoctl mode -t dnd",
+        "escape": true,
+        "interval": 2
+    }
+}

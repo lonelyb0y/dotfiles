@@ -1,0 +1,25 @@
+/* Zen/Zen Browser — pywal16 color variables */
+:root {
+  --wal-bg: {background};
+  --wal-fg: {foreground};
+  --wal-base: {color0};
+  --wal-text: {color7};
+  --wal-accent: {color4};
+  --wal-accent-alt: {color5};
+  --wal-color0: {color0};
+  --wal-color1: {color1};
+  --wal-color2: {color2};
+  --wal-color3: {color3};
+  --wal-color4: {color4};
+  --wal-color5: {color5};
+  --wal-color6: {color6};
+  --wal-color7: {color7};
+  --wal-color8: {color8};
+  --wal-color9: {color9};
+  --wal-color10: {color10};
+  --wal-color11: {color11};
+  --wal-color12: {color12};
+  --wal-color13: {color13};
+  --wal-color14: {color14};
+  --wal-color15: {color15};
+}

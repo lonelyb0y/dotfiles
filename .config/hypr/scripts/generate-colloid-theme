@@ -1,0 +1,76 @@
+#!/bin/bash
+# Generate Colloid GTK theme with pywal colors → ~/.themes/wal/
+# Called by theme-switch on wallpaper change.
+set -euo pipefail
+
+COLLOID_SRC="$HOME/.cache/theme-switch/Colloid-gtk-theme-src"
+BUILD_DIR=$(mktemp -d)
+trap 'rm -rf "$BUILD_DIR"' EXIT
+
+# 1. Copy source
+cp -a "$COLLOID_SRC"/* "$BUILD_DIR"
+
+# 2. Read pywal colors (strip # prefix)
+mapfile -t COLORS < <(sed 's/^#//' "$HOME/.cache/wal/colors" 2>/dev/null)
+ACCENT="${COLORS[4]:-3c84f7}"   # color4 = accent (was color1 — too muddy)
+LINK="${COLORS[6]:-5bd3f8}"     # color6 = link (was color4 — now accent)
+
+# 3. Override _color-palette-default.scss with pywal accent
+cat > "$BUILD_DIR/src/sass/_color-palette-default.scss" << 'PALEOF'
+// GENERATED — pywal colors applied by generate-colloid-theme
+$red-light: #F44336;
+$red-dark: #E53935;
+$pink-light: #F06292;
+$pink-dark: #EC407A;
+$purple-light: #BA68C8;
+$purple-dark: #AB47BC;
+$blue-light: #ACCENT_PLACEHOLDER;
+$blue-dark: #ACCENT_PLACEHOLDER;
+$teal-light: #4DB6AC;
+$teal-dark: #009688;
+$green-light: #66BB6A;
+$green-dark: #4CAF50;
+$yellow-light: #FFD600;
+$yellow-dark: #FBC02D;
+$orange-light: #FF8A65;
+$orange-dark: #FF7043;
+$grey-050: #FAFAFA;
+$grey-100: #F2F2F2;
+$grey-150: #EEEEEE;
+$grey-200: #DDDDDD;
+$grey-250: #CCCCCC;
+$grey-300: #BFBFBF;
+$grey-350: #A0A0A0;
+$grey-400: #9E9E9E;
+$grey-450: #868686;
+$grey-500: #727272;
+$grey-550: #555555;
+$grey-600: #464646;
+$grey-650: #3C3C3C;
+$grey-700: #2C2C2C;
+$grey-750: #242424;
+$grey-800: #212121;
+$grey-850: #121212;
+$grey-900: #0F0F0F;
+$grey-950: #030303;
+$white: #FFFFFF;
+$black: #000000;
+$button-close: #fd5f51;
+$button-max: #38c76a;
+$button-min: #fdbe04;
+$links: #LINK_PLACEHOLDER;
+$default-light: $blue-light;
+$default-dark: $blue-dark;
+PALEOF
+
+sed -i "s/ACCENT_PLACEHOLDER/$ACCENT/" "$BUILD_DIR/src/sass/_color-palette-default.scss"
+sed -i "s/LINK_PLACEHOLDER/$LINK/" "$BUILD_DIR/src/sass/_color-palette-default.scss"
+
+# 4. Install to ~/.themes/wal-Dark (dark only, default accent, standard size)
+rm -rf "$HOME/.themes/wal" "$HOME/.themes/wal-Dark" "$HOME/.themes/wal-Dark-hdpi" "$HOME/.themes/wal-Dark-xhdpi"
+"$BUILD_DIR/install.sh" -d "$HOME/.themes" -n wal -t default -c dark -s standard -l fixed >/dev/null 2>&1
+
+# 5. Symlink ~/.themes/wal → wal-Dark so gtk-theme-name=wal works
+ln -sf wal-Dark "$HOME/.themes/wal"
+
+echo "Colloid theme generated with pywal accent #$ACCENT"
